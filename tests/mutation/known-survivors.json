@@ -1,0 +1,37 @@
+[
+  {
+    "block": "calendar", "mutator": "EqualityOperator",
+    "original": "Calendar.monthOf(date) < first", "replacement": "Calendar.monthOf(date) <= first",
+    "reason": "When the months are equal it assigns the value it already has."
+  },
+  {
+    "block": "calendar", "mutator": "EqualityOperator",
+    "original": "month < range.first", "replacement": "month <= range.first",
+    "reason": "At the boundary it returns range.first, which is the month itself (monthRange never makes a range that starts after it ends)."
+  },
+  {
+    "block": "calendar", "mutator": "EqualityOperator",
+    "original": "month > range.last", "replacement": "month >= range.last",
+    "reason": "At the boundary it returns range.last, which is the month itself."
+  },
+  {
+    "block": "backup", "mutator": "ArrayDeclaration",
+    "original": "[]", "replacement": "[\"Stryker was here\"]",
+    "reason": "The fallback list of listOf is only ever mapped through a cleaner and filtered: a text is never a food, recipe, meal, item, line or weight, so it is always left out."
+  },
+  {
+    "block": "decide", "mutator": "EqualityOperator",
+    "original": "i < tops.length", "replacement": "i <= tops.length",
+    "reason": "One place past the last has no top: the comparison with it is false, so nothing changes."
+  },
+  {
+    "block": "decide", "mutator": "EqualityOperator",
+    "original": "iso > today", "replacement": "iso >= today",
+    "reason": "When the picked date is today, both give today."
+  },
+  {
+    "block": "decide", "mutator": "StringLiteral",
+    "original": "'x'", "replacement": "\"\"",
+    "reason": "Nutrition.gramsOf counts every unit but 'g' as pieces, so one piece weighs the same with either unit."
+  }
+]
