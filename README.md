@@ -21,6 +21,8 @@ npm run test:all        # all of the above
 
 Logic lives in `<script data-testable>` blocks of `index.html`; only those are unit and mutation tested. What a screen decides (which key does what, what a button says) is in the `decide` block, so it is tested there too; the page blocks only draw. Known harmless mutants are listed in `tests/mutation/known-survivors.json`.
 
+`overrides` in `package.json` force fixed versions of `qs`, `minimatch` and `glob`. Stryker 10.1.1 still asks for older ones with known security flaws, so Dependabot can not update them. Remove the overrides once a new Stryker asks for fixed versions itself.
+
 ## Foods
 
 There is no built-in food list. A new notebook starts with 17 example foods, 2 recipes, 3 meals, two example days and three weights. "remove the example lines" in settings takes them away, but not what you changed or used.
